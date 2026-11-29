@@ -49,3 +49,14 @@ resource "aws_lb_listener" "http" {
     target_group_arn = aws_lb_target_group.app_tg.arn
   }
 }
+
+################################################
+# Linux Migration Server Target Group Attachment
+#################################################
+
+resource "aws_lb_target_group_attachment" "migration_server" {
+  count            = length(aws_instance.migration_server)
+  target_group_arn = aws_lb_target_group.app_tg.arn
+  target_id        = aws_instance.migration_server[count.index].id
+  port             = 80
+}

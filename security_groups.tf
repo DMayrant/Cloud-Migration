@@ -144,6 +144,15 @@ resource "aws_vpc_security_group_ingress_rule" "mgn_replication_1500" {
   ip_protocol = "tcp"
 }
 
+resource "aws_vpc_security_group_egress_rule" "workload_to_mgn_replication" {
+  security_group_id = aws_security_group.migration_workload.id
+
+  description = "Allow TCP 1500 to the MGN staging subnet"
+  cidr_ipv4   = aws_subnet.mgn_staging.cidr_block
+  ip_protocol = "tcp"
+  from_port   = 1500
+  to_port     = 1500
+}
 
 ########################################
 # MGN REPLICATION -> HTTPS

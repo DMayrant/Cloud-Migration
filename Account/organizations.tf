@@ -16,7 +16,7 @@ resource "aws_organizations_organization" "main" {
     "SERVICE_CONTROL_POLICY"
 
   ]
- # Prevents Accidental Deletion of AWS Organizations
+  # Prevents Accidental Deletion of AWS Organizations
   lifecycle {
     prevent_destroy = true
   }

@@ -45,9 +45,9 @@ mgn_staging_subnets = {
   }
 }
 
-mgn_endpoint_subnet_ids        = ["subnet-0123456789abcdef0"]
-mgn_installer_role_name       = "MGNAgentInstaller"
-mgn_endpoint_client_ipv4_cidrs = ["192.168.1.39/32", "10.81.0.0/16"]
+mgn_endpoint_subnet_ids             = ["subnet-0123456789abcdef0"]
+mgn_installer_role_name             = "MGNAgentInstaller"
+mgn_endpoint_client_ipv4_cidrs      = ["192.168.1.39/32", "10.81.0.0/16"]
 mgn_installer_trusted_principal_arn = "arn:aws:iam::739786453678:user/dmay-admin"
 
 ########################################
