@@ -1,4 +1,4 @@
-#! /bin/bash
+# ! /bin/bash
 set -e 
 
 # Install Nginx Server
@@ -23,4 +23,5 @@ sudo systemctl status aws-replication-agent.service --no-pager
 sudo dnf install -y nmap-ncat
 
 # Validate connectivity to MGN Staging Subnet over TCP 1500
+# Get new IP address of MGN Staging Subnet
 nc -vz -w 5 10.81.90.128 1500
