@@ -31,8 +31,14 @@ output "private_subnet_id" {
 
 output "mgn_staging_subnet_id" {
   description = "ID of the MGN staging subnet"
-  value       = [aws_subnet.mgn_staging_a.id,
-                 aws_subnet.mgn_staging_b.id]
+  value = aws_subnet.mgn_staging.id
+
+}
+
+output "mgn_cutover_subnet_id" {
+  description = "ID of the MGN cutover subnet"
+  value = aws_subnet.mgn_cutover.id
+
 }
 
 ########################################
@@ -52,28 +58,6 @@ output "alb_arn" {
 output "target_group_arn" {
   description = "ARN of the migration application target group"
   value       = aws_lb_target_group.app_tg.arn
-}
-
-########################################
-# MIGRATED EC2 SERVERS
-########################################
-
-output "migration_server_1_id" {
-  description = "Instance ID of migration server 1"
-  value       = aws_instance.migration_server_1.id
-}
-
-output "migration_server_2_id" {
-  description = "Instance ID of migration server 2"
-  value       = aws_instance.migration_server_2.id
-}
-
-output "migration_server_private_ips" {
-  description = "Private IP addresses of migrated EC2 servers"
-  value = [
-    aws_instance.migration_server_1.private_ip,
-    aws_instance.migration_server_2.private_ip
-  ]
 }
 
 ########################################

@@ -123,7 +123,7 @@ resource "aws_route_table" "private" {
 # Staging Subnet
 ################
 
-resource "aws_subnet" "mgn_staging_a" {
+resource "aws_subnet" "mgn_staging" {
   vpc_id            = aws_vpc.migration.id
   cidr_block        = "10.81.90.0/24"
   availability_zone = "us-east-1a"
@@ -133,13 +133,13 @@ resource "aws_subnet" "mgn_staging_a" {
   }
 }
 
-resource "aws_subnet" "mgn_staging_b" {
+resource "aws_subnet" "mgn_cutover" {
   vpc_id            = aws_vpc.migration.id
   cidr_block        = "10.81.100.0/24"
   availability_zone = "us-east-1b"
 
   tags = {
-    Name = "migration-staging-subnet-b"
+    Name = "migration-cutover-subnet"
   }
 }
 
@@ -148,12 +148,12 @@ resource "aws_subnet" "mgn_staging_b" {
 ############################################################
 
 resource "aws_route_table_association" "private_a" {
-  subnet_id      = aws_subnet.mgn_staging_a.id
+  subnet_id      = aws_subnet.mgn_staging.id
   route_table_id = aws_route_table.private.id
 }
 
 resource "aws_route_table_association" "private_b" {
-  subnet_id      = aws_subnet.mgn_staging_b.id
+  subnet_id      = aws_subnet.mgn_cutover.id
   route_table_id = aws_route_table.private.id
 }
 

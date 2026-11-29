@@ -20,7 +20,7 @@ variable "migration_ami_id" {
 variable "instance_type" {
   description = "EC2 instance type for migrated application servers"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.large"
 }
 
 ########################################

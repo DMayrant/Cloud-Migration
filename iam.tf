@@ -1,34 +1,4 @@
 ########################################
-# MGN REPLICATION SERVER ROLE
-########################################
-
-resource "aws_iam_role" "mgn_replication_server" {
-  name = "AWSApplicationMigrationReplicationServerRole"
-  path = "/service-role/"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-
-    Statement = [{
-      Effect = "Allow"
-
-      Principal = {
-        Service = "ec2.amazonaws.com"
-      }
-
-      Action = "sts:AssumeRole"
-    }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "mgn_replication_server" {
-  role = aws_iam_role.mgn_replication_server.name
-
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSApplicationMigrationReplicationServerPolicy"
-}
-
-
-########################################
 # MGN CONVERSION SERVER ROLE
 ########################################
 
