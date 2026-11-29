@@ -2,20 +2,11 @@
 # Migrated Linux Servers
 #########################
 
-/*
-locals {
-  migration_subnet_ids = [
-    aws_subnet.mgn_staging.id,
-    aws_subnet.mgn_cutover.id
-  ]
-}
-
 resource "aws_instance" "migration_server" {
-  count = length(local.migration_subnet_ids)
-
+  count         = 4
   ami           = var.migration_ami_id
   instance_type = var.instance_type
-  subnet_id     = local.migration_subnet_ids[count.index]
+  subnet_id     = aws_subnet.lab_source.id
 
   vpc_security_group_ids = [
     aws_security_group.migration_workload.id
@@ -29,5 +20,4 @@ resource "aws_instance" "migration_server" {
     Environment = "production"
     Role        = "migrated-workload"
   }
-} 
-*/
+}
